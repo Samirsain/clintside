@@ -452,3 +452,48 @@ footer {
     border-bottom: 0;
   }
 }
+
+.coverPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: #252522;
+}
+.coverPair img {
+  position: static;
+  min-width: 0;
+  height: 100%;
+  max-height: 630px;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.coverPair img:first-child {
+  object-position: 48% 35%;
+}
+.spreadPhoto img {
+  aspect-ratio: 736/967;
+  max-height: 600px;
+  object-fit: contain;
+  background: #ebe9e4;
+}
+.photoEssay {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.photoEssay img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+@media (max-width: 760px) {
+  .coverPair {
+    aspect-ratio: 1.3;
+  }
+  .coverPair img {
+    min-height: 0;
+  }
+}

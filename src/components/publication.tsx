@@ -125,36 +125,45 @@ export function Home({ locale }: { locale: Locale }) {
               <span aria-hidden="true">↗</span>
             </Link>
           </div>
-          <figure className="heroPhoto">
+          <figure className="heroPhoto coverPair">
             <Image
-              src="/images/noir-cover.webp"
+              src="/images/noir-studio.webp"
               alt={
                 hi
-                  ? "Khule kaale blazer mein adult editorial model"
-                  : "Black-and-white studio portrait of an adult model wearing an open blazer"
+                  ? "Studio mein back portrait"
+                  : "Back portrait in a studio mirror"
               }
-              width={1536}
-              height={1024}
+              width={720}
+              height={720}
               preload
-              sizes="(max-width: 760px) 100vw, 53vw"
+              sizes="(max-width:760px) 50vw, 26vw"
             />
-            <figcaption>
-              {hi ? "AI se banaya portrait" : "AI editorial portrait"}
-            </figcaption>
+            <Image
+              src="/images/noir-lace.webp"
+              alt={
+                hi
+                  ? "Chashme aur kaali lace mein portrait"
+                  : "Smiling portrait with glasses and black lace"
+              }
+              width={736}
+              height={1308}
+              preload
+              sizes="(max-width:760px) 50vw, 26vw"
+            />
           </figure>
         </section>
       </div>
       <section className="wrap spread">
         <div className="spreadPhoto">
           <Image
-            src="/images/noir-tailoring.webp"
-            width={1536}
-            height={1024}
+            src="/images/noir-triptych.webp"
+            width={736}
+            height={967}
             sizes="(max-width: 760px) 100vw, 42vw"
             alt={
               hi
-                ? "Tailored jacket mein editorial model"
-                : "Editorial model in a tailored black jacket"
+                ? "Teen frames mein fashion portrait"
+                : "Three-frame editorial portrait on a green bench"
             }
           />
         </div>
@@ -260,6 +269,41 @@ export function ArticlePage({
             <p>{pick(body, locale)}</p>
           </section>
         ))}
+        {slug === "about" && (
+          <div className="photoEssay">
+            {[
+              [
+                "noir-window",
+                "Portrait beside a tall window",
+                "Khidki ke paas portrait",
+              ],
+              [
+                "noir-mirror",
+                "Seated mirror portrait",
+                "Mirror ke saamne baitha portrait",
+              ],
+              [
+                "noir-kitchen",
+                "Portrait in a warmly lit kitchen",
+                "Kitchen ki roshni mein portrait",
+              ],
+              [
+                "noir-seated",
+                "Seated profile in daylight",
+                "Din ki roshni mein side portrait",
+              ],
+            ].map(([file, en, roman]) => (
+              <Image
+                key={file}
+                src={"/images/" + file + ".webp"}
+                alt={hi ? roman : en}
+                width={480}
+                height={600}
+                sizes="(max-width: 760px) 44vw, 355px"
+              />
+            ))}
+          </div>
+        )}
         {slug === "job-listing-guide" && (
           <p className="sources">
             <a href="https://www.ncs.gov.in/">National Career Service</a>

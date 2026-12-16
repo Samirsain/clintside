@@ -149,8 +149,8 @@ export const pages: Record<string, Article> = {
       [
         ["The editorial photographs", "Tasveeron ke baare mein"],
         [
-          "The menswear portraits were created with AI for NOIR. They illustrate the publication and do not depict applicants, clients or staff.",
-          "Menswear portraits NOIR ke liye AI se banaye gaye hain. Yeh editorial visuals hain. Inmein applicants, clients ya staff nahi dikhaye gaye hain.",
+          "These photographs were supplied for the NOIR editorial design. Their use illustrates the publication and does not identify anyone as a client, applicant or staff member.",
+          "Yeh tasveerein NOIR ke editorial design ke liye di gayi hain. Inka istemaal kisi ko client, applicant ya staff ke roop mein pesh nahi karta.",
         ],
       ],
     ],
