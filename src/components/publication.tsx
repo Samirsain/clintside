@@ -20,6 +20,19 @@ export function Frame({
     ["companionship-information", hi ? "Guide" : "The guide"],
     ["safety-and-consent", hi ? "Suraksha" : "Safety"],
   ];
+  const navLinks = (
+    <>
+      {nav.map(([key, name]) => (
+        <Link
+          key={key}
+          aria-current={slug === key ? "page" : undefined}
+          href={href(key, locale)}
+        >
+          {name}
+        </Link>
+      ))}
+    </>
+  );
   return (
     <div lang={hi ? "hi-Latn" : "en-IN"}>
       <a className="skip" href="#main">
@@ -30,16 +43,8 @@ export function Frame({
           <Link className="logo" aria-label="NOIR home" href={href("", locale)}>
             NOIR
           </Link>
-          <nav aria-label="Main">
-            {nav.map(([key, name]) => (
-              <Link
-                key={key}
-                aria-current={slug === key ? "page" : undefined}
-                href={href(key, locale)}
-              >
-                {name}
-              </Link>
-            ))}
+          <nav className="fullNav" aria-label="Main">
+            {navLinks}
           </nav>
           <Link
             className="lang"
@@ -48,6 +53,18 @@ export function Frame({
           >
             {hi ? "English" : "Hinglish"}
           </Link>
+          <details className="mobileNav" key={locale + slug}>
+            <summary>
+              Menu
+              <span className="menuIcon" aria-hidden="true" />
+            </summary>
+            <nav aria-label="Main">
+              {navLinks}
+              <Link href={href("contact", locale)}>
+                {hi ? "Sampark" : "Contact"}
+              </Link>
+            </nav>
+          </details>
         </div>
       </header>
       <main id="main" tabIndex={-1}>
