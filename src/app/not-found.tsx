@@ -1,15 +1,14 @@
 import Link from "next/link";
-
+import { Frame } from "@/components/publication";
 export default function NotFound() {
   return (
-    <div className="container page">
-      <header className="page__header">
-        <h1>This page isn’t here.</h1>
-        <p className="lede">The address may have changed, or the page may never have existed.</p>
-      </header>
-      <Link href="/" className="button">
-        Return to the home page
-      </Link>
-    </div>
+    <Frame slug="" locale="en">
+      <article className="wrap reading">
+        <h1>Page not found.</h1>
+        <Link className="ruleLink" href="/">
+          Return to NOIR <span>↗</span>
+        </Link>
+      </article>
+    </Frame>
   );
 }
